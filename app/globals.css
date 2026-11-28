@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: #090b12;
+  color: #f4f5fb;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(139, 124, 255, .35); }
+
+.calculator-shell { transition: background-color .25s ease, color .25s ease; }
+.light-mode { background: #eef1f8; color: #171b2b; }
+.light-mode > div[aria-hidden="true"] { opacity: .42; }
+.light-mode section { background: rgba(255,255,255,.88) !important; border-color: rgba(30,41,59,.12) !important; }
+.light-mode section > div:nth-child(2) { background: #f4f6fb !important; border-color: rgba(30,41,59,.08) !important; }
+.light-mode section > div:nth-child(2) .text-white { color: #171b2b !important; }
+.light-mode section > div:nth-child(2) .text-slate-400 { color: #687087 !important; }
+.light-mode section > div:nth-child(3) button { background-color: rgba(30,41,59,.055); border-color: rgba(30,41,59,.08); color: #273047; }
+.light-mode section > div:nth-child(3) button.bg-gradient-to-br { background-image: linear-gradient(to bottom right,#8b5cf6,#4f46e5); color: white; }
+.light-mode section > div:nth-child(1) button { border-color: rgba(30,41,59,.1); }
+.light-mode section > div:nth-child(1) .text-white { color: #273047 !important; }
+.light-mode section > div:nth-child(1) .text-slate-400 { color: #596178 !important; }
+.light-mode section > div:nth-child(1) .text-slate-500 { color: #667085 !important; }
+.light-mode .text-slate-400 { color: #596178; }
+.light-mode .text-slate-500 { color: #667085 !important; }
+.light-mode .text-slate-600 { color: #7c8497 !important; }
+.light-mode header button, .light-mode > div > div > div.rounded-lg { color: #40485e; border-color: rgba(30,41,59,.12); }
+.light-mode aside { background: rgba(255,255,255,.97) !important; border-color: rgba(30,41,59,.12) !important; color: #171b2b; }
+.light-mode aside .text-white { color: #171b2b !important; }
+.light-mode aside .text-slate-300 { color: #475168 !important; }
+.light-mode aside .text-slate-400, .light-mode aside .text-slate-500 { color: #687087 !important; }
+.light-mode aside .text-violet-200 { color: #6546b5 !important; }
+.light-mode aside .bg-white\/\[\.035\], .light-mode aside .bg-white\/\[\.06\] { background: rgba(30,41,59,.045) !important; }
+
+@media (max-width: 640px) {
+  html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+  .calculator-shell { width: 100%; height: 100dvh; min-height: 100svh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .calculator-content { display: flex; width: 100%; height: 100%; max-width: none; max-height: none; flex-direction: column; justify-content: flex-start; }
+  .app-header { flex: 0 0 auto; margin: 0 12px 7px !important; padding: 0; }
+  .app-header > div:first-child { gap: 8px; }
+  .app-header > div:first-child > div:first-child { width: 34px; height: 34px; border-radius: 12px; font-size: 16px; }
+  .app-header > div:last-child { gap: 4px; }
+  .app-header button { width: 34px; height: 34px; border-radius: 10px; }
+  .app-header button:last-child { width: 38px; padding: 0; }
+  .history-label { display: none; }
+  .date-weather-bar { flex: 0 0 auto; margin: 0 12px 7px !important; gap: 5px; padding: 0; font-size: 10px; }
+  .date-weather-bar > div:first-child { gap: 5px; white-space: nowrap; }
+  .weather-chip { max-width: 48%; overflow: hidden; padding: 5px 7px !important; white-space: nowrap; font-size: 10px; }
+  .weather-wind, .weather-source { display: none; }
+  .calculator-card { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; padding: 10px 12px max(10px, env(safe-area-inset-bottom)) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .calculator-card > div:first-child { min-height: 27px; margin-bottom: 7px !important; gap: 5px; }
+  .calculator-card > div:first-child > div:first-child { padding: 2px; }
+  .calculator-card > div:first-child > div:first-child button { padding: 6px 8px; font-size: 9px; }
+  .calculator-card > div:first-child > div:last-child { gap: 3px; }
+  .calculator-card > div:first-child > div:last-child button { padding: 5px 6px; font-size: 8px; }
+  .memory-readout { display: none; }
+  .calculator-display { margin-bottom: 8px !important; padding: 7px 12px 8px !important; border-radius: 15px !important; }
+  .calculator-display > div:first-child { margin-bottom: 2px !important; }
+  .calculator-display > div:nth-child(2) { height: 29px !important; font-size: 18px !important; }
+  .calculator-display > div:nth-child(3) { height: 39px !important; margin-top: 0 !important; }
+  .calculator-display > div:nth-child(3) > div { font-size: clamp(27px, 8vw, 36px) !important; }
+  .keypad-grid { min-height: 0; flex: 1 1 auto; grid-auto-rows: minmax(0, 1fr); align-content: stretch; gap: clamp(5px, 1.5vw, 9px) !important; }
+  .keypad-grid button { height: 100% !important; min-height: 0; border-radius: 13px !important; font-size: clamp(15px, 4.5vw, 20px) !important; touch-action: manipulation; }
+  .keypad-grid-scientific button.bg-gradient-to-br { grid-column: span 2; }
+  .keyboard-help, .signature { display: none !important; }
+  .light-mode .weather-chip { background: rgba(30,41,59,.05) !important; }
+}
+
+@media (max-width: 360px) {
+  .date-weather-bar { font-size: 9px; }
+  .weather-chip { max-width: 42%; }
+  .calculator-card { padding-right: 9px !important; padding-left: 9px !important; }
+  .calculator-card > div:first-child > div:last-child button { padding: 5px 4px; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .calculator-shell { min-height: 100dvh; padding: 4px 12px; }
+  .calculator-content { max-width: 680px; }
+  .app-header { margin-bottom: 3px !important; }
+  .app-header > div:first-child > div:first-child { width: 28px; height: 28px; }
+  .app-header button { width: 28px; height: 28px; }
+  .date-weather-bar { margin-bottom: 3px !important; }
+  .calculator-card { padding: 6px !important; }
+  .calculator-card > div:first-child { margin-bottom: 3px !important; }
+  .calculator-display { margin-bottom: 4px !important; padding: 4px 12px !important; }
+  .calculator-display > div:nth-child(2) { height: 22px !important; }
+  .calculator-display > div:nth-child(3) { height: 28px !important; }
+  .keypad-grid { gap: 3px !important; }
+  .keypad-grid button { height: clamp(27px, calc((100dvh - 255px) / 8), 34px) !important; }
+  .keyboard-help, .signature { display: none !important; }
+}
